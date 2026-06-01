@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AgroLeaf IA</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <img
+            src="logo.png"
+            class="logo"
+            alt="AgroLeaf IA">
+
+        <h1>AgroLeaf IA</h1>
+
+        <p class="subtitulo">
+            Sistema Inteligente de Diagnóstico Vegetal
+        </p>
+
+    </div>
+
+    <!-- CONTENIDO -->
+
+    <div class="content">
+
+        <!-- PASOS -->
+         <div class="pasos">
+
+    <div class="paso">
+        <div class="numero">1</div>
+        <span>Suba una fotografía clara de la hoja</span>
+    </div>
+
+    <div class="paso">
+        <div class="numero">2</div>
+        <span>Revise que la imagen cargó correctamente</span>
+    </div>
+
+    <div class="paso">
+        <div class="numero">3</div>
+        <span>Presione Analizar Imagen</span>
+    </div>
+
+    <div class="paso">
+        <div class="numero">4</div>
+        <span>Observe el diagnóstico y recomendaciones</span>
+    </div>
+
+</div>
+
+        <!-- SUBIR -->
+
+        <label class="upload-box">
+
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/*">
+
+            Seleccionar imagen
+
+        </label>
+
+        <!-- PREVIEW -->
+
+        <img
+            id="preview"
+            src=""
+            alt="Vista previa">
+
+        <!-- BOTON -->
+
+        <button onclick="analizarImagen()">
+            Analizar Imagen
+        </button>
+
+        <!-- RESULTADO -->
+
+        <div id="resultado"></div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        Deep Learning • Diagnóstico Vegetal • AgroLeaf IA
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

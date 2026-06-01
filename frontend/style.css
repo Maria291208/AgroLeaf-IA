@@ -1,0 +1,538 @@
+/* Reinicia espacios y tamaños */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* Estilo general de página */
+body{
+
+    font-family:'Segoe UI',sans-serif;
+
+    background:#F4F7F4;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    padding:40px;
+}
+
+/* Contenedor principal */
+.container{
+
+    width:100%;
+    max-width:1100px;
+
+    background:white;
+
+    border-radius:32px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.08);
+
+    animation:fadeIn .5s ease;
+}
+
+/* Encabezado */
+.header{
+
+    background:linear-gradient(
+        135deg,
+        #1B5E20,
+        #43A047,
+        #7ED957,
+        #DFF6DD
+    );
+
+    background-size:400% 400%;
+
+    animation:gradientMove 10s ease infinite;
+
+    color:#1B5E20;
+
+    text-align:center;
+
+    padding:28px 30px 38px 30px;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/* Logo principal */
+.logo{
+
+    width:220px;
+
+    margin-bottom:6px;
+
+    display:block;
+
+    margin-left:auto;
+    margin-right:auto;
+
+    object-fit:contain;
+
+    filter:
+        drop-shadow(0 8px 18px rgba(0,0,0,.15));
+
+    animation:
+        logoFloat 4s ease-in-out infinite;
+}
+
+/* Efecto al pasar mouse */
+.logo:hover{
+
+    transform:scale(1.05);
+}
+
+/* Título principal */
+.header h1{
+
+    font-size:56px;
+
+    font-weight:800;
+
+    margin-top:0;
+
+    margin-bottom:6px;
+
+    color:#124B1E;
+
+    text-shadow:
+    0 4px 12px rgba(255,255,255,.25);
+}
+
+/* Texto secundario */
+.subtitulo{
+
+    font-size:18px;
+
+    color:#2E5D34;
+
+    font-weight:500;
+}
+
+/* Área central */
+.content{
+
+    padding:40px;
+
+    text-align:center;
+}
+
+/* Sección de pasos */
+.pasos{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:16px;
+
+    margin-bottom:35px;
+}
+
+/* Tarjeta de paso */
+.paso{
+
+    background:#F8FAF8;
+
+    border:2px solid #A5D6A7;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    transition:.3s;
+}
+
+/* Animación del paso */
+.paso:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 8px 18px rgba(0,0,0,.06);
+}
+
+/* Número del paso */
+.numero{
+
+    width:40px;
+    height:40px;
+
+    background:#2E7D32;
+
+    color:white;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin:auto auto 10px;
+
+    font-weight:700;
+}
+
+/* Texto del paso */
+.paso span{
+
+    color:#2E7D32;
+
+    font-weight:600;
+}
+
+/* Área de subida */
+.upload-box{
+
+    display:inline-block;
+
+    background:#E8F5E9;
+
+    color:#2E7D32;
+
+    padding:18px 30px;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+    margin-bottom:25px;
+}
+
+/* Efecto de subida */
+.upload-box:hover{
+
+    background:#DDEFD9;
+
+    transform:translateY(-2px);
+}
+
+/* Oculta input original */
+input[type="file"]{
+
+    display:none;
+}
+
+/* Vista previa de imagen */
+#preview{
+
+    width:100%;
+
+    max-height:430px;
+
+    object-fit:contain;
+
+    background:#fafafa;
+
+    border:2px solid #ececec;
+
+    border-radius:25px;
+
+    padding:12px;
+
+    margin:25px 0;
+
+    display:none;
+
+    box-shadow:
+    0 12px 28px rgba(0,0,0,.05);
+
+    animation:fadeIn .4s;
+}
+
+/* Botón principal */
+button{
+
+    background:linear-gradient(
+        135deg,
+        #2E7D32,
+        #43A047
+    );
+
+    color:white;
+
+    border:none;
+
+    padding:18px 42px;
+
+    border-radius:18px;
+
+    font-size:19px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:
+    0 12px 28px rgba(46,125,50,.25);
+}
+
+/* Animación del botón */
+button:hover{
+
+    transform:
+    translateY(-4px)
+    scale(1.02);
+
+    box-shadow:
+    0 18px 34px rgba(46,125,50,.35);
+}
+
+/* Área de resultado */
+#resultado{
+
+    margin-top:40px;
+}
+
+/* Tarjeta del diagnóstico */
+.card-diagnostico{
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:35px;
+
+    text-align:left;
+
+    box-shadow:
+    0 10px 28px rgba(0,0,0,.06);
+
+    animation:slideUp .5s;
+}
+
+/* Título del resultado */
+.card-diagnostico h2{
+
+    text-align:center;
+
+    color:#2E7D32;
+
+    font-size:34px;
+
+    margin-bottom:28px;
+}
+
+/* Grid de información */
+.grid-info{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:18px;
+
+    margin-bottom:28px;
+}
+
+/* Caja de datos */
+.info-box{
+
+    background:#F8FAF8;
+
+    border-left:6px solid #2E7D32;
+
+    border-radius:18px;
+
+    padding:20px;
+}
+
+/* Etiquetas informativas */
+.info-box strong{
+
+    display:block;
+
+    color:#2E7D32;
+
+    margin-bottom:8px;
+
+    font-size:14px;
+}
+
+/* Indicador de riesgo */
+.riesgo{
+
+    color:white;
+
+    font-weight:700;
+
+    padding:8px 15px;
+
+    border-radius:12px;
+
+    display:inline-block;
+}
+
+/* Título de recomendación */
+.recomendacion h3{
+
+    color:#2E7D32;
+
+    margin-bottom:15px;
+}
+
+/* Texto del tratamiento */
+pre{
+
+    white-space:pre-wrap;
+
+    line-height:1.9;
+
+    background:#F8FAF8;
+
+    padding:24px;
+
+    border-radius:18px;
+
+    border-left:6px solid #A5D6A7;
+
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Pie de página */
+.footer{
+
+    text-align:center;
+
+    padding:25px;
+
+    color:#777;
+
+    font-size:14px;
+}
+
+/* Aparición suave */
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+/* Entrada desde abajo */
+@keyframes slideUp{
+
+    from{
+
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Movimiento del logo */
+@keyframes logoFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-4px);
+    }
+}
+
+/* Brillo del logo */
+@keyframes logoGlow{
+
+    0%{
+        filter:
+        drop-shadow(0 8px 14px rgba(0,0,0,.12));
+    }
+
+    50%{
+        filter:
+        drop-shadow(0 10px 24px rgba(255,255,255,.35));
+    }
+
+    100%{
+        filter:
+        drop-shadow(0 8px 14px rgba(0,0,0,.12));
+    }
+}
+
+/* Ajustes para tablet */
+@media(max-width:900px){
+
+    .pasos{
+
+        grid-template-columns:1fr 1fr;
+    }
+
+    .grid-info{
+
+        grid-template-columns:1fr;
+    }
+}
+
+/* Ajustes para celular */
+@media(max-width:600px){
+
+    .pasos{
+
+        grid-template-columns:1fr;
+    }
+
+    .header h1{
+
+        font-size:38px;
+    }
+
+    button{
+
+        width:100%;
+    }
+}
+
+/* Movimiento del fondo */
+@keyframes gradientMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    25%{
+        background-position:50% 100%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    75%{
+        background-position:50% 0%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
